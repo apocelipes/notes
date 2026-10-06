@@ -60,5 +60,7 @@ ffmpeg -i out.mp4 out%10d.png
 
 ```bash
 # 使用hevc压缩视频，使用mp3压缩音频，采样率92k
-ffmpeg -hwaccel cuda -i input.mp4 -c:a libmp3lame -ab 92k -c:v hevc_nvenc -cq 36 -preset slow -b:v 1600k -bufsize 1700k out.mp4
+ffmpeg -hwaccel cuda -i input.mp4 -c:a libmp3lame -ab 92k -c:v hevc_nvenc -cq 36 -rc vbr -preset slow -b:v 1600k -bufsize 1700k out.mp4
 ```
+
+-rc vbr开启动态码率，ffmpeg新版里默认启用；-cq的值越低画质越好但编码速度越慢。
